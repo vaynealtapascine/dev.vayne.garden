@@ -163,8 +163,8 @@ try {
   await groupEditor.goto(`${origin}/eo3/?example=ao3-letter.toml`);
   await groupEditor.locator('#workskin .fic-letter').waitFor({ timeout: 20000 });
   await groupEditor.getByRole('button', { name: 'add node', exact: true }).click();
-  await groupEditor.getByRole('button', { name: 'Show Groups', exact: true }).click();
-  await groupEditor.getByRole('button', { name: 'Select AO3 · Text messages', exact: true }).click();
+  await groupEditor.getByRole('button', { name: 'Show Groups and templates', exact: true }).click();
+  await groupEditor.getByRole('button', { name: 'Add AO3 · Text messages', exact: true }).click();
   assert.equal(await groupEditor.locator('.module-item').count(), 12);
   assert.equal(await groupEditor.locator('.module-item').nth(6).locator('.cm-content').isVisible(), true);
   const importedCompose = groupEditor.locator('.module-item').nth(8);
