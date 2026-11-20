@@ -1,0 +1,4 @@
+/eo3/about https://eo3.dev/about 301
+/eo3/about/ https://eo3.dev/about/ 301
+/eo3/about/* https://eo3.dev/about/:splat 301
+/eo3/assets/* https://eo3.dev/assets/:splat 301

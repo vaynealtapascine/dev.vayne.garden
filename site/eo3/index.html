@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eo3 has moved to eo3.dev</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://eo3.dev/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .migrate-wrap { max-width: 600px; margin: 56px auto; padding: 0 20px; }
+    .migrate-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+    }
+    .migrate-card h1 { font-size: 1.85rem; margin-bottom: 0.6rem; }
+    .migrate-summary {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 16px 0 20px;
+      font-size: 0.96rem;
+    }
+    .migrate-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 12px; }
+    .migrate-actions button {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+    .migrate-status { font-size: 0.94rem; color: var(--muted); min-height: 1.4em; margin: 10px 0 0; }
+    .migrate-status.is-ok { color: var(--accent); font-weight: 600; }
+    .migrate-status.is-err { color: #b42318; }
+    .migrate-skip { font-size: 0.9rem; color: var(--muted); margin-top: 16px; margin-bottom: 0; }
+    .migrate-note { font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="">vayne.garden <span>/ dev</span></a>
+    </div>
+  </header>
+
+  <main class="migrate-wrap">
+    <section class="migrate-card" id="loading-card">
+      <h1>Redirecting to eo3.dev…</h1>
+      <p>Checking whether this browser has works saved on <code>dev.vayne.garden</code> first.</p>
+      <p><a class="button" id="fallback-link" href="https://eo3.dev/">Go to eo3.dev →</a></p>
+      <noscript>
+        <p>JavaScript is off, so we couldn’t check local browser storage automatically. Head straight to <a href="https://eo3.dev/">eo3.dev</a>.</p>
+      </noscript>
+    </section>
+
+    <section class="migrate-card" id="migrate-card" hidden>
+      <h1>eo3 has moved to eo3.dev</h1>
+      <p>Browser storage stays tied to each domain, so works saved on <code>dev.vayne.garden</code> don’t appear on <code>eo3.dev</code> automatically.</p>
+      <div class="migrate-summary" id="summary"></div>
+      <p id="already-moved" class="migrate-note" hidden></p>
+      <div class="migrate-actions">
+        <button type="button" class="button" id="move-btn">Move my library to eo3.dev →</button>
+        <button type="button" class="button quiet" id="download-btn">Download backup (.json)</button>
+        <a class="button" id="open-btn" href="https://eo3.dev/" hidden>Open eo3.dev →</a>
+      </div>
+      <p class="migrate-status" id="status" role="status"></p>
+      <p class="migrate-note">
+        <strong>Move my library</strong> opens <code>eo3.dev</code> and imports everything as copies (nothing already on <code>eo3.dev</code> is overwritten).
+        You can also download the backup file and import it anytime under <strong>Backups → import backup…</strong> on <code>eo3.dev</code>.
+      </p>
+      <p class="migrate-skip"><a id="skip-link" href="https://eo3.dev/">Continue to eo3.dev without moving →</a></p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const TARGET_ORIGIN = 'https://eo3.dev';
+      const MIGRATED_FLAG = 'eo3:migrated-to-eo3-dev';
+      const destinationUrl = TARGET_ORIGIN + '/' + location.search + location.hash;
+      const fallbackLink = document.getElementById('fallback-link');
+      const skipLink = document.getElementById('skip-link');
+      const openBtn = document.getElementById('open-btn');
+      fallbackLink.href = destinationUrl;
+      skipLink.href = destinationUrl;
+      openBtn.href = destinationUrl;
+
+      const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+      function readLocalList(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function readStoredWorks() {
+        return new Promise((resolve) => {
+          if (typeof indexedDB === 'undefined') {
+            resolve([]);
+            return;
+          }
+          let abortedNewDb = false;
+          let req;
+          try {
+            req = indexedDB.open('eo3_data');
+          } catch {
+            resolve([]);
+            return;
+          }
+          req.onupgradeneeded = (event) => {
+            if (event.oldVersion === 0) {
+              abortedNewDb = true;
+              try { req.transaction.abort(); } catch {}
+            }
+          };
+          req.onerror = () => resolve([]);
+          req.onsuccess = () => {
+            const db = req.result;
+            if (abortedNewDb || !db.objectStoreNames.contains('documents')) {
+              db.close();
+              resolve([]);
+              return;
+            }
+            const hasRecovery = db.objectStoreNames.contains('recovery');
+            const storeNames = hasRecovery ? ['documents', 'recovery'] : ['documents'];
+            try {
+              const tx = db.transaction(storeNames, 'readonly');
+              const docsReq = tx.objectStore('documents').getAll();
+              docsReq.onerror = () => { db.close(); resolve([]); };
+              docsReq.onsuccess = () => {
+                const docs = Array.isArray(docsReq.result) ? docsReq.result : [];
+                if (!docs.length) {
+                  db.close();
+                  resolve([]);
+                  return;
+                }
+                if (!hasRecovery) {
+                  db.close();
+                  resolve(docs.map((doc) => ({
+                    ...doc,
+                    recovery: { enabled: false, activeMs: 0, snapshotAt: 0, entries: [] },
+                  })));
+                  return;
+                }
+                const recStore = tx.objectStore('recovery');
+                const works = new Array(docs.length);
+                let remaining = docs.length;
+                docs.forEach((doc, index) => {
+                  const r = recStore.get(doc.id);
+                  const finish = (rec) => {
+                    works[index] = {
+                      ...doc,
+                      recovery: rec || { enabled: false, activeMs: 0, snapshotAt: 0, entries: [] },
+                    };
+                    if (--remaining === 0) {
+                      db.close();
+                      resolve(works);
+                    }
+                  };
+                  r.onsuccess = () => finish(r.result);
+                  r.onerror = () => finish(null);
+                });
+              };
+            } catch {
+              db.close();
+              resolve([]);
+            }
+          };
+        });
+      }
+
+      async function init() {
+        const works = await readStoredWorks();
+        const groups = readLocalList('eo3:group-library');
+        const profiles = readLocalList('eo3:target-profiles');
+        const styles = readLocalList('eo3:style-library');
+
+        const total = works.length + groups.length + profiles.length + styles.length;
+        if (total === 0) {
+          location.replace(destinationUrl);
+          return;
+        }
+
+        const backup = {
+          eo3: 'backup',
+          version: 1,
+          createdAt: new Date().toISOString(),
+          works,
+          groups,
+          profiles,
+          ...(styles.length ? { styles } : {}),
+        };
+        const backupJson = JSON.stringify(backup);
+
+        const parts = [];
+        if (works.length) parts.push(plural(works.length, 'work'));
+        if (groups.length) parts.push(plural(groups.length, 'group'));
+        if (styles.length) parts.push(plural(styles.length, 'custom style'));
+        if (profiles.length) parts.push(plural(profiles.length, 'custom site'));
+
+        document.getElementById('summary').textContent =
+          `Saved in this browser on dev.vayne.garden: ${parts.join(', ')}.`;
+
+        let migratedAt = null;
+        try { migratedAt = localStorage.getItem(MIGRATED_FLAG); } catch {}
+        if (migratedAt) {
+          const note = document.getElementById('already-moved');
+          note.textContent = `You already moved this library to eo3.dev on ${new Date(migratedAt).toLocaleDateString()}. You can head straight there or move/download a copy again below.`;
+          note.hidden = false;
+          openBtn.hidden = false;
+        }
+
+        document.getElementById('loading-card').hidden = true;
+        document.getElementById('migrate-card').hidden = false;
+
+        const status = document.getElementById('status');
+        const setStatus = (text, kind = '') => {
+          status.textContent = text;
+          status.className = 'migrate-status' + (kind ? ` is-${kind}` : '');
+        };
+
+        document.getElementById('download-btn').addEventListener('click', () => {
+          const blob = new Blob([backupJson], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `eo3-dev-vayne-garden-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          setStatus('Backup downloaded. Open eo3.dev and choose Backups → import backup… in the sidebar.', 'ok');
+          openBtn.hidden = false;
+        });
+
+        let targetWin = null;
+        window.addEventListener('message', (event) => {
+          if (event.origin !== TARGET_ORIGIN) return;
+          if (targetWin && event.source !== targetWin) return;
+          const data = event.data;
+          if (!data || typeof data !== 'object') return;
+          if (data.type === 'eo3-migrate-ready') {
+            setStatus('Connected to eo3.dev — confirm the import dialog in the new tab.');
+            event.source.postMessage({ type: 'eo3-migrate-payload', backup: backupJson }, TARGET_ORIGIN);
+          } else if (data.type === 'eo3-migrate-done') {
+            try { localStorage.setItem(MIGRATED_FLAG, new Date().toISOString()); } catch {}
+            setStatus('Moved to eo3.dev! Your library is now saved on eo3.dev.', 'ok');
+            openBtn.hidden = false;
+          } else if (data.type === 'eo3-migrate-cancelled') {
+            setStatus('Import cancelled on eo3.dev. Your works are still safe here.');
+          } else if (data.type === 'eo3-migrate-error') {
+            setStatus(`Transfer failed (${data.message || 'unknown error'}). Use “Download backup” instead.`, 'err');
+          }
+        });
+
+        document.getElementById('move-btn').addEventListener('click', () => {
+          const migrateUrl = new URL(destinationUrl);
+          migrateUrl.searchParams.set('migrate', 'dev.vayne.garden');
+          targetWin = window.open(migrateUrl.toString(), '_blank');
+          if (!targetWin) {
+            setStatus('Your browser blocked the new tab. Click “Download backup” instead, then import it on eo3.dev.', 'err');
+            return;
+          }
+          setStatus('Opening eo3.dev and preparing your library…');
+        });
+      }
+
+      init().catch(() => location.replace(destinationUrl));
+    })();
+  </script>
+</body>
+</html>

@@ -13,11 +13,11 @@ Live at <https://dev.vayne.garden>.
 | `/` | The tools and the things we made before them |
 | `/dun/` | Dun reminders and timers, with installer downloads and release information |
 | `/drycut/`, `/soundoff/`, `/arbor/` | Short landing pages for the desktop and self-hosted tools |
-| `/dscribe/`, `/eo3/`, `/disclosure/` | Live builds of [dScribe](https://github.com/vaynealtapascine/dScribe), [eo3](https://github.com/vaynealtapascine/eo3) and [Disclosure Studio](https://github.com/vaynealtapascine/DisclosureStudio), rebuilt from each repo's `main` |
-| `/eo3/about` | EO3 landing page, 14 live workskin examples, and an offline example bundle |
+| `/dscribe/`, `/disclosure/` | Live builds of [dScribe](https://github.com/vaynealtapascine/dScribe) and [Disclosure Studio](https://github.com/vaynealtapascine/DisclosureStudio), rebuilt from each repo's `main` |
+| `/eo3/`, `/eo3/about` | Redirect and guided browser-library migration to [eo3.dev](https://eo3.dev/) (now deployed directly from [eo3](https://github.com/vaynealtapascine/eo3)) |
 | `/build.json` | Which commit of each app is live |
 
-The pages are hand-written HTML and stylesheets in `site/`. The EO3 about page uses a small script for gallery filters and a workskin on/off comparison; its gallery and downloads also work without JavaScript. Its interactive writing preview is built by EO3 from the same reusable Svelte components as the editor examples. Each example has a writing guide, an editable document, an importable group, plain-text input, and matching HTML and CSS downloads.
+The pages are hand-written HTML and stylesheets in `site/`.
 
 ## Build
 

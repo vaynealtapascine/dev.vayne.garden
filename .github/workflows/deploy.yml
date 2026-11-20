@@ -1,4 +1,5 @@
-# Builds the site (pages + fresh builds of dScribe, eo3 and Disclosure Studio) and deploys it to Cloudflare Workers.
+# Builds the site (pages + fresh builds of dScribe and Disclosure Studio) and deploys it to Cloudflare Workers.
+# eo3 deploys independently to https://eo3.dev from vaynealtapascine/eo3; /eo3/* here redirects/migrates there.
 #
 # - push to main:      deploy to dev.vayne.garden
 # - hourly schedule:   deploy to dev.vayne.garden only if a hosted app's main moved since the last deploy
@@ -23,9 +24,6 @@ on:
       dscribe_ref:
         description: dScribe branch or tag
         default: main
-      eo3_ref:
-        description: eo3 branch or tag
-        default: main
       disclosure_ref:
         description: Disclosure Studio branch or tag
         default: main
@@ -43,7 +41,6 @@ jobs:
     env:
       TARGET: ${{ inputs.target || 'dev' }}
       DSCRIBE_REF: ${{ inputs.dscribe_ref || 'main' }}
-      EO3_REF: ${{ inputs.eo3_ref || 'main' }}
       DISCLOSURE_REF: ${{ inputs.disclosure_ref || 'main' }}
     steps:
       - name: Anything new upstream?
@@ -52,7 +49,7 @@ jobs:
           if [ "${{ github.event_name }}" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           live=$(curl -fsSL "https://dev.vayne.garden/build.json?t=$(date +%s)" || echo '{}')
           go=false
-          for app in dscribe:dScribe eo3:eo3 disclosure:DisclosureStudio; do
+          for app in dscribe:dScribe disclosure:DisclosureStudio; do
             key=${app%%:*}; repo=${app#*:}
             head=$(git ls-remote "https://github.com/vaynealtapascine/$repo.git" refs/heads/main | cut -f1)
             deployed=$(echo "$live" | jq -r ".apps.$key.commit // \"\"")
@@ -83,5 +80,9 @@ jobs:
           command: deploy ${{ env.TARGET == 'test' && '--env test' || '' }}
 
       - if: steps.check.outputs.go == 'true'
-        name: Verify EO3 entry page
-        run: node scripts/verify-eo3-deploy.mjs "https://${{ env.TARGET == 'test' && 'test' || 'dev' }}.vayne.garden"
+        name: Verify EO3 redirects
+        run: |
+          origin="https://${{ env.TARGET == 'test' && 'test' || 'dev' }}.vayne.garden"
+          loc=$(curl -sI "$origin/eo3/about" | awk -F': ' 'tolower($1)=="location"{print $2}' | tr -d '\r')
+          echo "/eo3/about -> $loc"
+          test "$loc" = "https://eo3.dev/about"
