@@ -2,7 +2,7 @@
 
 # dev.vayne.garden
 
-A small, plain home for our local-first tools, with live copies of dScribe, eo3 and Disclosure Studio, deployed to CloudFlare Pages.
+A small, plain home for our local-first tools, with live copies of dScribe, fanf.ink (formerly eo3) and Disclosure Studio, deployed to CloudFlare Pages.
 
 Live at <https://dev.vayne.garden>.
 
