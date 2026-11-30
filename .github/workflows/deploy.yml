@@ -1,5 +1,5 @@
 # Builds the site (pages + fresh builds of dScribe and Disclosure Studio) and deploys it to Cloudflare Workers.
-# eo3 deploys independently to https://eo3.dev from vaynealtapascine/eo3; /eo3/* here redirects/migrates there.
+# eo3 deploys independently to https://fanf.ink (formerly eo3.dev) from vaynealtapascine/eo3; /eo3/* here redirects/migrates there.
 #
 # - push to main:      deploy to dev.vayne.garden
 # - hourly schedule:   deploy to dev.vayne.garden only if a hosted app's main moved since the last deploy
@@ -85,4 +85,4 @@ jobs:
           origin="https://${{ env.TARGET == 'test' && 'test' || 'dev' }}.vayne.garden"
           loc=$(curl -sI "$origin/eo3/about" | awk -F': ' 'tolower($1)=="location"{print $2}' | tr -d '\r')
           echo "/eo3/about -> $loc"
-          test "$loc" = "https://eo3.dev/about"
+          test "$loc" = "https://fanf.ink/about"

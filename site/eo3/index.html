@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>eo3 has moved to eo3.dev</title>
+  <title>eo3 has moved to fanf.ink</title>
   <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://eo3.dev/">
+  <link rel="canonical" href="https://fanf.ink/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <style>
@@ -47,37 +47,39 @@
 
   <main class="migrate-wrap">
     <section class="migrate-card" id="loading-card">
-      <h1>Redirecting to eo3.dev…</h1>
+      <h1>Redirecting to fanf.ink…</h1>
       <p>Checking whether this browser has works saved on <code>dev.vayne.garden</code> first.</p>
-      <p><a class="button" id="fallback-link" href="https://eo3.dev/">Go to eo3.dev →</a></p>
+      <p><a class="button" id="fallback-link" href="https://fanf.ink/">Go to fanf.ink →</a></p>
       <noscript>
-        <p>JavaScript is off, so we couldn’t check local browser storage automatically. Head straight to <a href="https://eo3.dev/">eo3.dev</a>.</p>
+        <p>JavaScript is off, so we couldn’t check local browser storage automatically. Head straight to <a href="https://fanf.ink/">fanf.ink</a>.</p>
       </noscript>
     </section>
 
     <section class="migrate-card" id="migrate-card" hidden>
-      <h1>eo3 has moved to eo3.dev</h1>
-      <p>Browser storage stays tied to each domain, so works saved on <code>dev.vayne.garden</code> don’t appear on <code>eo3.dev</code> automatically.</p>
+      <h1>eo3 has moved to fanf.ink</h1>
+      <p>Browser storage stays tied to each domain, so works saved on <code>dev.vayne.garden</code> don’t appear on <code>fanf.ink</code> automatically.</p>
       <div class="migrate-summary" id="summary"></div>
       <p id="already-moved" class="migrate-note" hidden></p>
       <div class="migrate-actions">
-        <button type="button" class="button" id="move-btn">Move my library to eo3.dev →</button>
+        <button type="button" class="button" id="move-btn">Move my library to fanf.ink →</button>
         <button type="button" class="button quiet" id="download-btn">Download backup (.json)</button>
-        <a class="button" id="open-btn" href="https://eo3.dev/" hidden>Open eo3.dev →</a>
+        <a class="button" id="open-btn" href="https://fanf.ink/" hidden>Open fanf.ink →</a>
       </div>
       <p class="migrate-status" id="status" role="status"></p>
       <p class="migrate-note">
-        <strong>Move my library</strong> opens <code>eo3.dev</code> and imports everything as copies (nothing already on <code>eo3.dev</code> is overwritten).
-        You can also download the backup file and import it anytime under <strong>Backups → import backup…</strong> on <code>eo3.dev</code>.
+        <strong>Move my library</strong> opens <code>fanf.ink</code> and imports everything as copies (nothing already on <code>fanf.ink</code> is overwritten).
+        You can also download the backup file and import it anytime under <strong>Backups → import backup…</strong> on <code>fanf.ink</code>.
       </p>
-      <p class="migrate-skip"><a id="skip-link" href="https://eo3.dev/">Continue to eo3.dev without moving →</a></p>
+      <p class="migrate-skip"><a id="skip-link" href="https://fanf.ink/">Continue to fanf.ink without moving →</a></p>
     </section>
   </main>
 
   <script>
     (() => {
-      const TARGET_ORIGIN = 'https://eo3.dev';
-      const MIGRATED_FLAG = 'eo3:migrated-to-eo3-dev';
+      const TARGET_ORIGIN = 'https://fanf.ink';
+      const MIGRATED_FLAG = 'eo3:migrated-to-fanf-ink';
+      // Set by this page before eo3 moved again, from eo3.dev to fanf.ink.
+      const EO3_DEV_FLAG = 'eo3:migrated-to-eo3-dev';
       const destinationUrl = TARGET_ORIGIN + '/' + location.search + location.hash;
       const fallbackLink = document.getElementById('fallback-link');
       const skipLink = document.getElementById('skip-link');
@@ -208,10 +210,19 @@
           `Saved in this browser on dev.vayne.garden: ${parts.join(', ')}.`;
 
         let migratedAt = null;
-        try { migratedAt = localStorage.getItem(MIGRATED_FLAG); } catch {}
+        let movedToEo3DevAt = null;
+        try {
+          migratedAt = localStorage.getItem(MIGRATED_FLAG);
+          movedToEo3DevAt = localStorage.getItem(EO3_DEV_FLAG);
+        } catch {}
+        const note = document.getElementById('already-moved');
+        const day = (iso) => new Date(iso).toLocaleDateString();
         if (migratedAt) {
-          const note = document.getElementById('already-moved');
-          note.textContent = `You already moved this library to eo3.dev on ${new Date(migratedAt).toLocaleDateString()}. You can head straight there or move/download a copy again below.`;
+          note.textContent = `You already moved this library to fanf.ink on ${day(migratedAt)}. Moving it again adds a second copy of each work.`;
+        } else if (movedToEo3DevAt) {
+          note.textContent = `You moved this library to eo3.dev on ${day(movedToEo3DevAt)}. Visiting eo3.dev now offers to move it on to fanf.ink, so you may not need to move it from here too: doing both adds a second copy of each work.`;
+        }
+        if (migratedAt || movedToEo3DevAt) {
           note.hidden = false;
           openBtn.hidden = false;
         }
@@ -235,7 +246,7 @@
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 10000);
-          setStatus('Backup downloaded. Open eo3.dev and choose Backups → import backup… in the sidebar.', 'ok');
+          setStatus('Backup downloaded. Open fanf.ink and choose Backups → import backup… in the sidebar.', 'ok');
           openBtn.hidden = false;
         });
 
@@ -246,14 +257,14 @@
           const data = event.data;
           if (!data || typeof data !== 'object') return;
           if (data.type === 'eo3-migrate-ready') {
-            setStatus('Connected to eo3.dev — confirm the import dialog in the new tab.');
+            setStatus('Connected to fanf.ink — confirm the import dialog in the new tab.');
             event.source.postMessage({ type: 'eo3-migrate-payload', backup: backupJson }, TARGET_ORIGIN);
           } else if (data.type === 'eo3-migrate-done') {
             try { localStorage.setItem(MIGRATED_FLAG, new Date().toISOString()); } catch {}
-            setStatus('Moved to eo3.dev! Your library is now saved on eo3.dev.', 'ok');
+            setStatus('Moved to fanf.ink! Your library is now saved on fanf.ink.', 'ok');
             openBtn.hidden = false;
           } else if (data.type === 'eo3-migrate-cancelled') {
-            setStatus('Import cancelled on eo3.dev. Your works are still safe here.');
+            setStatus('Import cancelled on fanf.ink. Your works are still safe here.');
           } else if (data.type === 'eo3-migrate-error') {
             setStatus(`Transfer failed (${data.message || 'unknown error'}). Use “Download backup” instead.`, 'err');
           }
@@ -264,10 +275,10 @@
           migrateUrl.searchParams.set('migrate', 'dev.vayne.garden');
           targetWin = window.open(migrateUrl.toString(), '_blank');
           if (!targetWin) {
-            setStatus('Your browser blocked the new tab. Click “Download backup” instead, then import it on eo3.dev.', 'err');
+            setStatus('Your browser blocked the new tab. Click “Download backup” instead, then import it on fanf.ink.', 'err');
             return;
           }
-          setStatus('Opening eo3.dev and preparing your library…');
+          setStatus('Opening fanf.ink and preparing your library…');
         });
       }
 

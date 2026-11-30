@@ -14,7 +14,7 @@ Live at <https://dev.vayne.garden>.
 | `/dun/` | Dun reminders and timers, with installer downloads and release information |
 | `/drycut/`, `/soundoff/`, `/arbor/` | Short landing pages for the desktop and self-hosted tools |
 | `/dscribe/`, `/disclosure/` | Live builds of [dScribe](https://github.com/vaynealtapascine/dScribe) and [Disclosure Studio](https://github.com/vaynealtapascine/DisclosureStudio), rebuilt from each repo's `main` |
-| `/eo3/`, `/eo3/about` | Redirect and guided browser-library migration to [eo3.dev](https://eo3.dev/) (now deployed directly from [eo3](https://github.com/vaynealtapascine/eo3)) |
+| `/eo3/`, `/eo3/about` | Redirect and guided browser-library migration to [fanf.ink](https://fanf.ink/) (now deployed directly from [eo3](https://github.com/vaynealtapascine/eo3)) |
 | `/build.json` | Which commit of each app is live |
 
 The pages are hand-written HTML and stylesheets in `site/`.
