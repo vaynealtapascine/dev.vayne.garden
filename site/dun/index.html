@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9eef1">
+  <meta name="theme-color" content="#fbf3e5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f120d" media="(prefers-color-scheme: dark)">
   <title>Dun · Reminders that keep coming back</title>
   <meta name="description" content="Dun keeps reminding you until you mark it done. Reminders and visual countdown timers for Windows and Android, with local storage and direct device sync.">
   <link rel="canonical" href="https://dev.vayne.garden/dun/">
   <link rel="icon" href="/dun/icon.svg" type="image/svg+xml">
-  <link rel="preload" href="/dun/fonts/SourceSans3-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/dun/dun.css?v=1.2.0">
-  <script src="/dun/dun.js?v=1.2.0" defer></script>
+  <link rel="preload" href="/dun/fonts/GoogleSansFlex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/dun/dun.css?v=1.6.0">
+  <script src="/dun/dun.js?v=1.6.0" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-head"><div class="wrap">
-    <a class="brand" href="/dun/" aria-label="Dun home"><img src="/dun/icon.svg" width="36" height="36" alt="">Dun</a>
+    <a class="brand" href="/dun/" aria-label="Dun home"><picture><source srcset="/dun/logo-dark.webp" media="(prefers-color-scheme: dark)"><img src="/dun/logo.webp" height="44" alt=""></picture></a>
     <nav aria-label="Main"><a href="/#tools">All tools</a><a href="https://github.com/vaynealtapascine/Dun">Source</a></nav>
   </div></header>
   <main id="main">
@@ -29,12 +30,13 @@
       <a class="release-meta-link" href="#downloads">Download details &amp; release notes</a>
       <!-- DUN_PRIMARY_END -->
         <p class="release-status">Free and open source. Still in development, and usable today.</p>
-        <p class="release-status">New in v1.5.2 for Android: home-screen widgets that follow what’s due next, or one timer, reminder, or countdown you choose.</p>
-        <p class="release-status">New in v1.5: connect other apps through a local API and Dun links, with improved Android alarm permission setup.</p>
-        <p class="release-status">New in v1.4: countdowns. Count the days until a trip or since a milestone, and make each one look the way you like.</p>
+        <p class="release-status">New in v1.6: a whole new look, full-screen timers and countdowns, and timers you start with a drag.</p>
       </div>
       <figure class="app-preview">
-        <img src="/dun/timers.webp?v=1.2.0" width="960" height="970" fetchpriority="high" alt="Dun’s Timers screen. Eggs has finished: a large red Time’s up alert counts up how long ago it went off, with Done, Snooze, and Restart controls. The background turns deep red while a timer needs attention. Bread proof is paused; Pomodoro is running. Quick add stays above the compact, centered timer list.">
+        <div class="stage">
+          <picture><source srcset="/dun/windows-dark.webp?v=1.6.0" media="(prefers-color-scheme: dark)"><img class="desk" src="/dun/windows.webp?v=1.6.0" width="960" height="1440" fetchpriority="high" alt="Dun on Windows. The Eggs timer is ringing in a big red card with Snooze, Done and Restart; Bread proof waits below it."></picture>
+          <img class="hand" src="/dun/timer-full.webp?v=1.6.0" width="780" height="1688" alt="Dun on a phone with one timer filling the screen: 17 minutes over 19 seconds, in giant round digits on a draining wave.">
+        </div>
         <figcaption>The app itself, with example timers.</figcaption>
       </figure>
     </section>
@@ -51,13 +53,32 @@
         </div>
       </div>
     </div></section>
+    <section class="looks" aria-labelledby="looks-title"><div class="wrap">
+      <h2 id="looks-title">Count down to something good</h2>
+      <p>Tap a countdown and it fills the screen. Swipe through four looks, then share the picture or copy it on your PC.</p>
+      <div class="phones four" tabindex="0" role="group" aria-label="The four countdown looks">
+        <figure class="phone"><img src="/dun/look-bloom.webp?v=1.6.0" width="780" height="1688" loading="lazy" alt="A Japan trip countdown in the Bloom look: 7 weeks 3 days on a scalloped badge."></figure>
+        <figure class="phone"><img src="/dun/look-poster.webp?v=1.6.0" width="780" height="1688" loading="lazy" alt="The same countdown as a poster: 7w 3d in digits that fill the screen."></figure>
+        <figure class="phone"><img src="/dun/look-days.webp?v=1.6.0" width="780" height="1688" loading="lazy" alt="The same countdown with one small shape for each day left, a row per week."></figure>
+        <figure class="phone"><img src="/dun/look-horizon.webp?v=1.6.0" width="780" height="1688" loading="lazy" alt="The same countdown on a sun setting into the sea."></figure>
+      </div>
+    </div></section>
+    <section class="wrap ways" aria-labelledby="ways-title">
+      <h2 id="ways-title">Quick to start, hard to miss</h2>
+      <div class="phones three" tabindex="0" role="group" aria-label="Three ways to use Dun">
+        <figure class="phone"><img src="/dun/slider.webp?v=1.6.0" width="780" height="1688" loading="lazy" alt="The New timer button pulled out into a slider, set to 20:00."><figcaption><strong>Drag for a quick timer</strong>Pull the New timer button to a time and let go.</figcaption></figure>
+        <figure class="phone"><img src="/dun/quick-add.webp?v=1.6.0" width="780" height="1688" loading="lazy" alt="Typing Water plants tomorrow 9am #home, with the reminder it will make shown below."><figcaption><strong>Type it how you’d say it</strong>Dun shows the time it understood before you add it.</figcaption></figure>
+        <figure class="phone"><img src="/dun/reminders.webp?v=1.6.0" width="780" height="1688" loading="lazy" alt="The Reminders list grouped into Today, Tomorrow and Later, each with its time left and a tick button."><figcaption><strong>See what’s next</strong>Every reminder counts down to when it’s due.</figcaption></figure>
+      </div>
+    </section>
     <section class="wrap benefits" aria-labelledby="benefits-title">
       <h2 id="benefits-title">Less remembering.<br>More getting it done.</h2>
       <ul class="features">
         <li><strong>A nudge you can act on</strong><p>Mark a reminder done or put it off for a few minutes, right from the notification.</p></li>
         <li><strong>Once, or again and again</strong><p>Set a one-off reminder, a repeating routine, or a countdown for something happening soon.</p></li>
-        <li><strong>Count the days</strong><p>Track the time until a birthday or trip, or since you started something. Choose how much detail to show, from days down to seconds, and give each countdown its own size, icon, and color.</p></li>
+        <li><strong>Count the days</strong><p>Track the time until a birthday or trip, or since you started something. Choose how much detail to show, from years down to seconds, and give each countdown its own size, icon, and color.</p></li>
         <li><strong>Still there after a restart</strong><p>Your reminders and timers survive reboots. Dun catches up when your device wakes.</p></li>
+        <li><strong>On your home screen</strong><p>Android widgets follow whatever’s due next, or one timer, reminder, or countdown you choose.</p></li>
         <li><strong>Connect your other apps</strong><p>Create reminders, look up items, and control timers through a local API on your PC. On Windows and Android, Dun links can open an item or prepare a reminder or timer for you to save. <a href="https://github.com/vaynealtapascine/Dun/blob/v1.5.0/docs/APP-API.md">Read the integration guide</a>.</p></li>
         <li><strong>Your reminders stay with you</strong><p>They live on your devices. Optional sync between your PCs and phone connects directly over your own network, without a cloud account.</p></li>
       </ul>
