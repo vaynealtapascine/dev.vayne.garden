@@ -14,12 +14,12 @@
     {
       "platform": "Android",
       "architecture": "ARM64 · Android 7.0+",
-      "version": "1.5.0",
-      "published": "2026-10-11",
+      "version": "1.5.2",
+      "published": "2026-10-16",
       "size": "15.1 MB",
       "format": "signed APK",
-      "url": "https://github.com/vaynealtapascine/Dun/releases/download/v1.5.0/dun-1.5.0.apk",
-      "releaseUrl": "https://github.com/vaynealtapascine/Dun/releases/tag/v1.5.0"
+      "url": "https://github.com/vaynealtapascine/Dun/releases/download/v1.5.2/dun-1.5.2.apk",
+      "releaseUrl": "https://github.com/vaynealtapascine/Dun/releases/tag/v1.5.2"
     }
   ]
 }
