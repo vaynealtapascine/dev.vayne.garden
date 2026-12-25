@@ -3,10 +3,10 @@
 @font-face { font-family: 'Roboto'; src: url('/dun/fonts/Roboto-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
 :root {
   color-scheme: light;
-  --bg: #fbf3e5; --surface: #ffe8bd; --sunken: #f6c1b2;
-  --ink: #5a2617; --muted: #85452f; --line: #f0d7b0;
-  --accent: #b5482b; --link: #a23d22; --accent-ink: #fffaf0; --track: #f6c1b2; --ring: #cd5d3e;
-  --alarm: #b93a22; --band: #cd5d3e; --band-ink: #fffaf0;
+  --bg: #fbf3e5; --surface: #ffe8bd; --sunken: #f5cd93;
+  --ink: #49301d; --muted: #775237; --line: #efd9b9;
+  --accent: #a05c0b; --link: #8a4d08; --accent-ink: #fffaf0; --track: #f5cd93; --ring: #dd8c20;
+  --alarm: #a05c0b; --band: #a05c0b; --band-ink: #fffaf0;
   /* The app's motion tokens: responsive starts, soft landings, nothing looping. */
   --ease-out: cubic-bezier(0.25, 1, 0.5, 1); --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
   --dur-fast: 120ms; --dur: 200ms; --dur-slow: 280ms;
@@ -17,10 +17,10 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #1f120d; --surface: #2f1d16; --sunken: #63301f;
-    --ink: #fbe6d3; --muted: #dcb09b; --line: #573a2d;
-    --accent: #e88465; --link: #f0a088; --accent-ink: #2f110a; --track: #63301f; --ring: #e88465;
-    --alarm: #ff9f86; --band: #63301f; --band-ink: #fbe6d3;
+    --bg: #171615; --surface: #232120; --sunken: #3d3936;
+    --ink: #f1ece6; --muted: #b9b2ab; --line: #403c39;
+    --accent: #eb984f; --link: #f0ac70; --accent-ink: #241805; --track: #3d3936; --ring: #eb984f;
+    --alarm: #eb984f; --band: #302d2b; --band-ink: #f1ece6;
   }
 }
 * { box-sizing: border-box; }
@@ -64,12 +64,12 @@ nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(
 .release-status { max-width: 42ch; }
 .app-preview { margin: 0; min-width: 0; }
 .stage { position: relative; padding: 0 22% 9% 0; }
-.stage img { display: block; height: auto; box-shadow: 0 10px 30px rgb(90 38 23 / .24); }
+.stage img { display: block; height: auto; box-shadow: 0 10px 30px rgb(70 49 28 / .24); }
 .desk { width: 100%; border-radius: 24px; }
 .hand { position: absolute; right: 0; bottom: 0; width: 33%; border-radius: 24px; outline: 6px solid var(--bg); }
 .phones { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 62%); gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px; margin: 32px -20px 0; padding: 4px 20px 20px; }
 .phone { margin: 0; scroll-snap-align: start; }
-.phone img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 8px 20px rgb(60 20 10 / .22); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 8px 20px rgb(35 24 9 / .22); }
 .phone figcaption { margin-top: 18px; color: var(--muted); }
 .phone strong { display: block; color: var(--ink); font-size: 1.25rem; font-weight: 750; }
 .looks { background: var(--band); color: var(--band-ink); padding-block: 60px 44px; }
